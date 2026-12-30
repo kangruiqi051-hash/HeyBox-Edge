@@ -19,7 +19,9 @@ public final class Entry implements IXposedHookLoadPackage {
                 Activity a = (Activity)param.thisObject;
                 String name = a.getClass().getName();
                 boolean home = name.equals(PKG + ".MainActivity");
-                if (!home && !(name.startsWith(POST) && name.contains("PostPageActivity"))) return;
+                boolean search = name.equals("com.max.hbsearch.SearchNewActivity");
+                boolean post = name.startsWith(POST) && name.contains("PostPageActivity");
+                if (!home && !search && !post) return;
                 View decor = a.getWindow().getDecorView();
                 decor.post(() -> {
                     if (a.isFinishing() || a.isDestroyed() || a.isInPictureInPictureMode()) return;
@@ -59,6 +61,6 @@ public final class Entry implements IXposedHookLoadPackage {
             int mask = WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
             bars.setSystemBarsAppearance(light ? mask : 0, mask);
         }
-        Log.i("HeyBoxBars", (home ? "home" : "post") + " light=" + light);
+        Log.i("HeyBoxBars", (home ? "home" : "navigation") + " light=" + light);
     }
 }
