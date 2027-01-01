@@ -1,8 +1,8 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.krq.heyboxbars" android:versionCode="2" android:versionName="1.1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.krq.heyboxbars" android:versionCode="3" android:versionName="1.2">
  <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="35"/>
  <application android:label="小黑盒系统栏修复" android:allowBackup="false">
   <meta-data android:name="xposedmodule" android:value="true"/>
-  <meta-data android:name="xposeddescription" android:value="修复小黑盒首页状态栏留白、搜索页和帖子页手势栏背景，仅作用于小黑盒。"/>
+  <meta-data android:name="xposeddescription" android:value="修复小黑盒系统栏，过滤推荐和关注流中的推广与视频。"/>
   <meta-data android:name="xposedminversion" android:value="82"/>
   <meta-data android:name="xposedscope" android:resource="@array/scope"/>
  </application>
